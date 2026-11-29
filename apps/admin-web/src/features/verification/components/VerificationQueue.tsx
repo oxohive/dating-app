@@ -1,10 +1,10 @@
 "use client";
 
-import { Check, ImageOff, X } from "lucide-react";
+import { ImageOff } from "lucide-react";
 import { Badge } from "@/components/Badge";
-import { Button } from "@/components/Button";
 import { Table } from "@/components/Table";
 import { Verification } from "@/features/verification/api/verification.api";
+import { VerificationRowActions } from "@/features/verification/components/VerificationRowActions";
 
 export interface VerificationQueueProps {
   verifications: Verification[];
@@ -84,16 +84,7 @@ export function VerificationQueue({ verifications, onApprove, onReject, loading 
           header: "Action",
           render: (verification) =>
             verification.status === "pending" ? (
-              <div className="flex gap-2">
-                <Button variant="primary" onClick={() => onApprove(verification.id)}>
-                  <Check size={14} />
-                  Approve
-                </Button>
-                <Button variant="danger" onClick={() => onReject(verification.id)}>
-                  <X size={14} />
-                  Reject
-                </Button>
-              </div>
+              <VerificationRowActions verificationId={verification.id} onApprove={onApprove} onReject={onReject} />
             ) : null,
         },
       ]}

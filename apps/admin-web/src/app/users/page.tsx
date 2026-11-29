@@ -40,7 +40,7 @@ export default function UsersPage() {
           <UserTable users={users} onSelect={setSelectedUser} loading={loading} />
         </div>
         <div className="flex-none">
-          <UserDetailPanel user={selectedUser} onSuspend={setSuspendTarget} />
+          <UserDetailPanel user={selectedUser} onSuspend={setSuspendTarget} suspendDialogOpen={suspendTarget !== null} />
           {suspendTarget && (
             <div className="mt-4">
               <SuspendDialog
